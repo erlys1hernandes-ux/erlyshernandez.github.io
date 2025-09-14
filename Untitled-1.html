@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>México Sabe a Cultura - Gastronomía Mexicana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #F4F1EA;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background-color: #F8F4F0;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #F5F1E8;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 10px;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */ /*Gastronomia mexicana */
+        .hero {
+            text-align: center;
+            padding: 320px 0;
+            background-color: #F8F4F0;
+            margin-bottom: 8px;
+            /* Opción 1: Imagen de fondo */
+            background-image: url('images/receta-mexicana.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        /* Overlay opcional para mejorar legibilidad del texto */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2); /* Overlay blanco semitransparente */
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 68px;
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #F5F1E8; /* blanco para mejor visibilidad */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.10); /* Sombra para resaltar el texto */
+        }
+
+        .hero p {
+            font-size: 29px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #F5F1E8; /* Blanco ligeramente gris para el subtítulo */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6); /* Sombra para el subtítulo */
+        }
+
+        /* Content Sections */
+        .content-section {
+            background-color: #F4F1EA;
+            margin-bottom: 8px;
+            padding: 75px 0;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: justify;
+        }
+
+        .section-content h2 {  /*titulo historia y tradicion*/
+            font-size: 27px;
+            margin-bottom: 15px;
+            color: #000000;
+             text-align: center;
+        }
+
+        .section-content p { /*texto historia y tradicion*/
+            font-size: 17px;
+            color: #000000;
+            line-height: 2.0;
+            margin-bottom: 35px;
+             text-align: justify;
+        }
+            .image-placeholder {  /*tamaño imagen*/
+              width: 135%;
+              max-width: 132%;
+              height: 470px; /* Altura fija para controlar el tamaño */
+              background-color: white;
+              border: 1px solid #ddd;
+              display: flex;
+              align-items: center;
+             justify-content: center;
+            overflow: hidden;
+                position: relative;
+        }
+
+            /* Para imágenes reales */
+            .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* Platillos emblematicos */
+        .platillos-section {
+            background-color: #F4F1EA;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+
+        .platillos-section h2 {  /*titulo platillos emblematicos*/
+            font-size: 32px;
+            margin-bottom: 100px;
+            color: #333;
+        }
+
+        .platillos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px; /* Reduje de 40px a 30px */
+            margin-top: 30px;
+                }
+        .dish-card {
+            text-align: center;
+            background: white;
+            border-radius: 12px;
+            padding: 2.9rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .dish-image {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 55rem;
+            border: 10px dashed #ddd;
+        }
+
+        .dish-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            display: none; /* Se mostrará cuando la imagen esté disponible */
+        }
+
+        .dish-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Historia y Tradición Page Specific */
+        .historia-hero {
+            text-align: center;
+            padding: 60px 0;
+            background-color: #fff;
+        }
+
+        .historia-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .historia-hero p {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+        }
+
+        .fusion-cultural {
+            padding: 60px 0;
+            background-color: #fff;
+        }
+
+        .fusion-cultural h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .fusion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .fusion-item {
+            text-align: center;
+        }
+
+        .fusion-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #F4F1EA;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .fusion-item h3 {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .tradiciones-vivas {
+            background-color: #F4F1EA;
+            padding: 60px 0;
+        }
+
+        .tradiciones-vivas h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .tradiciones-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .tradicion-card {
+            text-align: center;
+        }
+
+        .tradicion-image {
+            width: 100%;
+            height: 200px;
+            background-color: #000;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .tradicion-card h3 {
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #D2691E;
+            color: #fff;
+            text-align: center;
+            padding: 35px 0;
+        }
+
+        .footer-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .footer-dots {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .dot.active {
+            border-color: #fff;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: #ffffff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .section-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .platillos-grid,
+            .fusion-grid,
+            .tradiciones-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .historia-hero h1 {
+                font-size: 32px;
+            }
+        }
+
+        /* Page-specific styles */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">México Sabe a Cultura</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showPage('inicio')">Inicio</a></li>
+                    <li><a href="#" onclick="showPage('historia')">Historia</a></li>
+                    <li><a href="#" onclick="showPage('platillos')">Platillos</a></li>
+                    <li><a href="#" onclick="showPage('turismo')">Turismo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Página de Inicio -->
+        <div id="inicio" class="page active">
+            <section class="hero">
+                <div class="container">
+                    <h1>La gastronomía mexicana:</h1>
+                    <p>Un patrimonio vivo</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="section-grid">
+                        <div class="section-content">
+                            <h2>Historia y tradición</h2>
+                            <p>La gastronomía mexicana tiene sus raíces en la fusión de las culturas indígenas prehispánicas y la influencia española tras la conquista. Ingredientes como el maíz, el chile, el frijol y el cacao fueron la base de la alimentación ancestral, mientras que la llegada de productos europeos, como el trigo, la carne de res, cerdo y especias, enriquecieron las preparaciones.
+                                Esta mezcla dio origen a una tradición culinaria única, que no solo se centra en la variedad de sabores, sino también en el simbolismo cultural y ritual presente en cada platillo. Reconocida como Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO, la cocina mexicana es un reflejo de identidad, historia y celebración.
+                            </p>
+                        </div>
+                        <!-- Método simple y efectivo -->
+                        <div class="image-placeholder">
+                      <img src="images/dia-de-los-muertos.jpg" alt="Historia y tradición">
+                </div>
+            </section>
+
+            <section class="platillos-section">
+                <div class="container">
+                    <h2>Platillos emblemáticos</h2>
+                    <div class="platillos-grid">
+                        <div class="platillo-card">
+                            <div class="platillo-image"></div>
+                            <img src="images/tacos.jpg" width="460px" height="350px"
+                        </div>
+                            <h3>Tacos</h3>
+                        </div>
+
+                        <div class="platillo-card">
+                            <div class="platillo-image"></div>
+                            <img src="images/mole.jpg" width="350px" height="350px"
+                        </div>
+                            <h3>Moles</h3>
+                        </div>
+
+                        <div class="platillo-card">
+                            <div class="platillo-image"></div>
+                            <img src="images/tamales.jpg" width="450px" height="350px"
+                        </div>
+                            <h3>Tamales</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Página de Historia y Tradición -->
+        <div id="historia" class="page">
+            <section class="historia-hero">
+                <div class="container">
+                    <h1>Historia y Tradición</h1>
+                    <p>Los orígenes de la gastronomía mexicana</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="section-grid">
+                        <div class="section-content">
+                            <h2>Introducción histórica</h2>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                        </div>
+                        <div class="image-placeholder">
+                            Aquí va tu imagen
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fusion-cultural">
+                <div class="container">
+                    <h2>Fusión cultural</h2>
+                    <div class="fusion-grid">
+                        <div class="fusion-item">
+                            <div class="fusion-icon">🌽</div>
+                            <h3>Prehispánico</h3>
+                        </div>
+                        <div class="fusion-item">
+                            <div class="fusion-icon">🥘</div>
+                            <h3>Época colonial</h3>
+                        </div>
+                        <div class="fusion-item">
+                            <div class="fusion-icon">🍽️</div>
+                            <h3>Actualidad</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tradiciones-vivas">
+                <div class="container">
+                    <h2>Tradiciones vivas</h2>
+                    <div class="tradiciones-grid">
+                        <div class="tradicion-card">
+                            <div class="tradicion-image"></div>
+                            <h3>Día de Muertos</h3>
+                        </div>
+                        <div class="tradicion-card">
+                            <div class="tradicion-image"></div>
+                            <h3>Fiestas gastronómicas</h3>
+                        </div>
+                        <div class="tradicion-card">
+                            <div class="tradicion-image"></div>
+                            <h3>Recetas heredadas</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Página de Platillos -->
+        <div id="platillos" class="page">
+            <section class="historia-hero">
+                <div class="container">
+                    <h1>Platillos Emblemáticos</h1>
+                    <p>Sabores que representan a México en el mundo</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="section-grid">
+                        <div class="section-content">
+                            <h2>Tacos</h2>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                        </div>
+                        <div class="image-placeholder">
+                            Aquí va tu imagen de tacos
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="platillos-section">
+                <div class="container">
+                    <h2>Platillos emblemáticos</h2>
+                    <div class="platillos-grid">
+                        <div class="platillo-card">
+                            <div class="platillo-image"></div>
+                            <h3>Tacos</h3>
+                        </div>
+                        <div class="platillo-card">
+                            <div class="platillo-image"></div>
+                            <h3>Moles</h3>
+                        </div>
+                        <div class="platillo-card">
+                            <div class="platillo-image"></div>
+                            <h3>Tamales</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Página de Turismo -->
+        <div id="turismo" class="page">
+            <section class="historia-hero">
+                <div class="container">
+                    <h1>Turismo Gastronómico</h1>
+                    <p>Descubre México a través de sus sabores</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="section-grid">
+                        <div class="section-content">
+                            <h2>Rutas gastronómicas</h2>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                        </div>
+                        <img src="images/comida-mexicana.jpg" alt="Rutas gastronómicas" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-title">La gastronomía como patrimonio cultural</div>
+            <div class="footer-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div class="footer-copyright">© 2025 México Sabe a Cultura</div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Ocultar todas las páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Mostrar la página seleccionada
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll al top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
